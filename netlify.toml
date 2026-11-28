@@ -1,0 +1,14 @@
+[build]
+  command = "npm run build -w packages/shared && npm run build -w apps/web"
+  publish = "apps/web/.next"
+
+[functions]
+  directory = "apps/web/netlify/functions"
+  node_bundler = "esbuild"
+  external_node_modules = ["express"]
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
