@@ -1,0 +1,56 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+coverage/
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Local development credentials & data
+DEMO_CREDENTIALS.local.md
+.local-data/
+storage/encrypted-evidence/
+database/pglite-data/
+
+# Foundry / Hardhat artifacts
+contracts/cache/
+contracts/broadcast/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Local database
+database/pglite-data/
+
+# Build outputs
+.next/
+dist/
+build/
+
+
+# TypeScript build cache
+*.tsbuildinfo
