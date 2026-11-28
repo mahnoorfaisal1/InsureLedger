@@ -1,12 +1,13 @@
+
 import dotenv from 'dotenv';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const rootDir = path.resolve(__dirname, '../../../');
+const rootDir = process.env.NETLIFY
+  ? process.cwd()
+  : path.resolve(process.cwd());
 
 dotenv.config({ path: path.join(rootDir, '.env') });
-dotenv.config({ path: path.resolve(__dirname, '../.env') });
+dotenv.config({ path: path.join(rootDir, 'apps/api/.env') });
 
 export const config = {
   nodeEnv: process.env.NODE_ENV ?? 'development',
