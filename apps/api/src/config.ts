@@ -11,17 +11,12 @@ dotenv.config({ path: path.join(rootDir, 'apps/api/.env') });
 
 const databaseUrl = process.env.DATABASE_URL ?? '';
 
-let databaseHost = 'DATABASE_URL MISSING';
-
-if (databaseUrl) {
-  try {
-    databaseHost = new URL(databaseUrl).hostname;
-  } catch {
-    databaseHost = 'INVALID DATABASE_URL FORMAT';
-  }
-}
-
-console.log('[DB CONFIG] Host:', databaseHost);
+const hasSeparateDatabaseConfig = Boolean(
+  process.env.PGHOST &&
+  process.env.PGDATABASE &&
+  process.env.PGUSER &&
+  process.env.PGPASSWORD
+);
 
 export const config = {
   nodeEnv: process.env.NODE_ENV ?? 'development',
@@ -30,18 +25,27 @@ export const config = {
   rootDir,
 
   databaseUrl,
+
   usePglite:
     process.env.USE_PGLITE === 'true' ||
-    !databaseUrl ||
-    process.env.NODE_ENV === 'test',
+    process.env.NODE_ENV === 'test' ||
+    (!databaseUrl && !hasSeparateDatabaseConfig),
 
   pgliteDataDir:
     process.env.NODE_ENV === 'test'
       ? 'memory://'
-      : path.resolve(rootDir, process.env.PGLITE_DATA_DIR ?? './database/pglite-data'),
+      : path.resolve(
+          rootDir,
+          process.env.PGLITE_DATA_DIR ?? './database/pglite-data'
+        ),
 
-  sessionSecret: process.env.SESSION_SECRET ?? 'dev-session-secret-change-me-32-chars-min',
-  vehicleHmacKey: process.env.VEHICLE_HMAC_KEY ?? 'dev-vehicle-hmac-key-change-me-32-chars',
+  sessionSecret:
+    process.env.SESSION_SECRET ??
+    'dev-session-secret-change-me-32-chars-min',
+
+  vehicleHmacKey:
+    process.env.VEHICLE_HMAC_KEY ??
+    'dev-vehicle-hmac-key-change-me-32-chars',
 
   evidenceEncryptionKey:
     process.env.EVIDENCE_ENCRYPTION_KEY ??
@@ -78,6 +82,8 @@ export const config = {
 
   anvilRpcUrl: process.env.ANVIL_RPC_URL ?? 'http://127.0.0.1:8545',
   anvilChainId: Number(process.env.ANVIL_CHAIN_ID ?? 31337),
+
   chainWriterPrivateKey: process.env.CHAIN_WRITER_PRIVATE_KEY ?? '',
+
   registryAddress: process.env.INSURELEDGER_REGISTRY_ADDRESS ?? '',
 };
